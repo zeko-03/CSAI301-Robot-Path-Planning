@@ -28,3 +28,11 @@ This folder contains the Phase 2 algorithms and experiments.
 - `experiments/run_comparison.py`: Final comparison with Phase 1.
 
 The files are currently starter files. Implementations and execution commands will be added as the project develops.
+
+## Shared Algorithm Contract
+
+Before implementing any Phase 2 algorithm, read:
+
+docs/algorithm_contract.md
+
+All algorithms must follow the documented interfaces and common result structure.
