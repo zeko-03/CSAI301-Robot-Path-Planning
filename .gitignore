@@ -1,0 +1,33 @@
+﻿# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables
+.env
+
+# IDE files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Logs and local databases
+*.log
+*.db
+*.sqlite
+*.sqlite3
+
+# Large Phase 1 video - keep locally, do not upload
+/phase1_archive/video/
+
+# Internal GitHub Modernize files - not part of the project
+/.github/modernize/
+/phase1_archive/.github/modernize/
