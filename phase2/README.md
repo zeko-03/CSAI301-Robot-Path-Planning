@@ -332,3 +332,9 @@ The following project documents provide additional information:
 - `../README.md`: Overall project description and comparison summary.
 
 The original Phase 1 implementation and report remain preserved in `phase1_archive/`.
+
+## 13. Final Report
+
+The complete Phase 2 report, including algorithm explanations, experimental results, visualizations, and analysis, is available here:
+
+- [Download Phase 2 Final Report (PDF)](report/CSAI301_Robot_Path_Planning_Phase2_Final_Report.pdf)

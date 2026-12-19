@@ -341,3 +341,9 @@ Runtime values may vary between machines and executions depending on the system 
 - **Minimax:** Included as the tenth algorithm.
 - **Experiments:** Completed for the recorded configuration.
 - **Visualizations:** Generated for the algorithm paths and comparison results.
+
+## 13. Final Report
+
+The complete Phase 2 report, including algorithm explanations, experimental results, visualizations, and analysis, is available here:
+
+- [Download Phase 2 Final Report (PDF)](phase2/report/CSAI301_Robot_Path_Planning_Phase2_Final_Report.pdf)
