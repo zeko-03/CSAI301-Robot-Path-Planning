@@ -1,4 +1,4 @@
-﻿
+
 import math
 import random
 import time
@@ -129,7 +129,7 @@ def simulated_annealing(
 
                 score_change = (
                     next_heuristic - current_heuristic
-                    + step_cost - 1
+                    + step_cost
                 )
 
                 candidates.append(
@@ -157,10 +157,10 @@ def simulated_annealing(
                     selected = candidate
                     break
 
-            next_state, step_cost, next_heuristic, _ = selected
+            next_state, step_cost, next_heuristic, score_change = selected
 
 
-            difference = next_heuristic - current_heuristic
+            difference = score_change
 
 
             if (

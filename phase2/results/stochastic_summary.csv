@@ -1,0 +1,4 @@
+﻿Algorithm,Map Seed,Total Runs,Successful Runs,Failed Runs,Success Rate (%),Best Cost,Average Cost,Worst Cost,Average Moves,Average Runtime,Average Iterations,Average Evaluations
+Hill Climbing,42,10,1,9,10.0,90,90,90,78,0.000364,50.1,172.4
+Simulated Annealing,42,10,9,1,90.0,94,119.78,144,102.22,0.006286,557.4,1567.8
+Genetic Algorithm,42,10,10,0,100.0,84,90,98,82,2.888444,200,10050
