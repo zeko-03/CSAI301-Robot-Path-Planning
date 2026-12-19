@@ -36,7 +36,7 @@ def simulated_annealing(
     if max_iterations < 0:
         raise ValueError("Maximum iterations cannot be negative.")
 
-    # Check whether a position is inside the grid and not blocked.
+
     def is_valid_position(position):
         row, col = position
 
@@ -46,7 +46,7 @@ def simulated_annealing(
             and grid[row][col] != OBSTACLE
         )
 
-    # Handle invalid grid, start, or goal.
+
     if (
         not grid
         or not grid[0]
@@ -69,7 +69,7 @@ def simulated_annealing(
             details={"stop_reason": "invalid_start_or_goal"}
         )
 
-    # Start from the initial position.
+
     current = start
     path = [start]
     path_cost = 0
@@ -88,7 +88,7 @@ def simulated_annealing(
     accepted_moves = 0
     rejected_moves = 0
 
-    # Store the best partial solution found so far.
+
     best_partial_path = path[:]
     best_partial_heuristic = current_heuristic
     best_partial_cost = 0
@@ -106,7 +106,7 @@ def simulated_annealing(
 
             iterations += 1
 
-            # Examine the neighbors of the current position.
+
             expansion_order.append(current)
             nodes_expanded += 1
 
@@ -118,7 +118,7 @@ def simulated_annealing(
                 stop_reason = "no_valid_neighbors"
                 break
 
-            # Evaluate the neighboring positions.
+
             candidates = []
 
             for next_state, step_cost in neighbors:
@@ -126,8 +126,7 @@ def simulated_annealing(
                 next_heuristic = heuristic(next_state, goal)
                 evaluations += 1
 
-                # Calculate a score for selecting a proposal.
-                # Lower heuristic and lower terrain cost are preferred.
+
                 score_change = (
                     next_heuristic - current_heuristic
                     + step_cost - 1
@@ -137,8 +136,6 @@ def simulated_annealing(
                     (next_state, step_cost, next_heuristic, score_change)
                 )
 
-            # Choose a candidate using weighted random selection.
-            # Better candidates are more likely, but others can still be selected.
             minimum_score = min(
                 candidate[3] for candidate in candidates
             )
@@ -162,11 +159,10 @@ def simulated_annealing(
 
             next_state, step_cost, next_heuristic, _ = selected
 
-            # Calculate the heuristic difference.
+
             difference = next_heuristic - current_heuristic
 
-            # Always accept a better or equal candidate.
-            # Sometimes accept a worse candidate depending on temperature.
+
             if (
                 difference <= 0
                 or rng.random() < math.exp(-difference / temperature)
@@ -174,7 +170,7 @@ def simulated_annealing(
 
                 accepted_moves += 1
 
-                # Remove loops if the new position was already in the path.
+
                 if next_state in path:
 
                     position_index = path.index(next_state)
@@ -192,7 +188,6 @@ def simulated_annealing(
                 current = next_state
                 current_heuristic = next_heuristic
 
-                # Update the best partial solution.
                 if (
                     current_heuristic < best_partial_heuristic
                     or (
@@ -204,7 +199,7 @@ def simulated_annealing(
                     best_partial_heuristic = current_heuristic
                     best_partial_cost = path_cost
 
-                # Stop when the goal is reached.
+
                 if current == goal:
                     stop_reason = "goal_reached"
                     break
@@ -212,7 +207,7 @@ def simulated_annealing(
             else:
                 rejected_moves += 1
 
-            # Gradually reduce the temperature.
+
             temperature = max(
                 temperature * cooling_rate,
                 minimum_temperature
@@ -226,7 +221,7 @@ def simulated_annealing(
             elif iterations >= max_iterations:
                 stop_reason = "max_iterations_reached"
 
-    # Return a path only when the goal has been reached.
+
     if current == goal:
 
         result_path = path

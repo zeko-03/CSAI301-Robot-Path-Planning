@@ -27,7 +27,7 @@ def hill_climbing(
     evaluations = 0
     iterations = 0
 
-    # Check if the start and goal positions are valid.
+
     def is_valid_position(position):
         row, col = position
 
@@ -55,7 +55,7 @@ def hill_climbing(
             details={"stop_reason": "invalid_start_or_goal"}
         )
 
-    # Start from the initial position.
+
     current = start
     path = [start]
     visited = {start}
@@ -65,7 +65,7 @@ def hill_climbing(
 
     stop_reason = "max_iterations_reached"
 
-    # Check whether the start is already the goal.
+
     if current == goal:
         stop_reason = "goal_reached"
 
@@ -74,7 +74,6 @@ def hill_climbing(
 
             iterations += 1
 
-            # Expand the current position.
             expansion_order.append(current)
             nodes_expanded += 1
 
@@ -82,7 +81,7 @@ def hill_climbing(
 
             nodes_generated += len(neighbors)
 
-            # Evaluate all valid neighboring positions.
+
             candidates = []
 
             for next_state, step_cost in neighbors:
@@ -96,29 +95,28 @@ def hill_climbing(
                         (next_state, step_cost, next_heuristic)
                     )
 
-            # Stop if there are no unexplored neighbors.
+
             if not candidates:
                 stop_reason = "no_unvisited_neighbors"
                 break
 
-            # Find the neighbor with the lowest heuristic value.
+
             best_heuristic = min(
                 candidate[2] for candidate in candidates
             )
 
-            # Stop if no neighbor improves the current heuristic.
+
             if best_heuristic >= current_heuristic:
                 stop_reason = "local_optimum"
                 break
 
-            # Keep only the neighbors with the best heuristic.
             best_candidates = [
                 candidate
                 for candidate in candidates
                 if candidate[2] == best_heuristic
             ]
 
-            # Randomly choose between equally good neighbors.
+
             next_state, step_cost, next_heuristic = rng.choice(
                 best_candidates
             )
@@ -129,17 +127,15 @@ def hill_climbing(
             path.append(current)
             visited.add(current)
 
-            # Stop when the goal is reached.
             if current == goal:
                 stop_reason = "goal_reached"
                 break
 
-    # Return a path only if the goal was reached.
     if current == goal:
 
         result_path = path
 
-        # Calculate the total cost of entering the path cells.
+
         path_cost = sum(
             grid[row][col]
             for row, col in path[1:]

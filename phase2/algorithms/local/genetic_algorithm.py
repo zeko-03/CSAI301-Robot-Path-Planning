@@ -38,7 +38,7 @@ def genetic_algorithm(
     start_time = time.perf_counter()
     rng = random.Random(seed)
 
-    # Validate the algorithm parameters.
+
     if population_size < 2:
         raise ValueError("Population size must be at least 2.")
 
@@ -54,7 +54,7 @@ def genetic_algorithm(
     if max_path_length < 0:
         raise ValueError("Maximum path length cannot be negative.")
 
-    # Check whether a position is valid.
+
     def is_valid_position(position):
 
         if not grid or not grid[0]:
@@ -68,7 +68,7 @@ def genetic_algorithm(
             and grid[row][col] != OBSTACLE
         )
 
-    # Handle invalid start and goal positions.
+
     if not is_valid_position(start) or not is_valid_position(goal):
 
         return make_result(
@@ -87,7 +87,6 @@ def genetic_algorithm(
             details={"stop_reason": "invalid_start_or_goal"}
         )
 
-    # Handle the case where start and goal are identical.
     if start == goal:
 
         return make_result(
@@ -102,7 +101,6 @@ def genetic_algorithm(
             details={"stop_reason": "goal_reached"}
         )
 
-    # Convert a chromosome into a valid movement path.
     def decode_chromosome(chromosome):
 
         current = start
@@ -116,7 +114,7 @@ def genetic_algorithm(
             if current == goal:
                 break
 
-            # Get the movement represented by the gene.
+
             dr, dc = DIRECTIONS[gene]
 
             next_state = (
@@ -124,7 +122,7 @@ def genetic_algorithm(
                 current[1] + dc
             )
 
-            # Check the valid neighbors of the current position.
+
             neighbor_costs = dict(
                 get_neighbors(grid, current)
             )
@@ -134,11 +132,11 @@ def genetic_algorithm(
                 current = next_state
                 path.append(current)
 
-                # Add the cost of entering the new cell.
+
                 path_cost += neighbor_costs[current]
 
             else:
-                # Invalid moves are penalized.
+
                 invalid_moves += 1
 
         success = current == goal
@@ -153,7 +151,7 @@ def genetic_algorithm(
             "final_heuristic": heuristic(current, goal)
         }
 
-    # Calculate the fitness of a chromosome.
+
     evaluations = 0
 
     def calculate_fitness(chromosome):
@@ -165,8 +163,7 @@ def genetic_algorithm(
 
         if result["success"]:
 
-            # Strongly reward reaching the goal.
-            # Lower path cost and fewer moves are preferred.
+
             fitness = (
                 1000000
                 - result["path_cost"] * 100
@@ -175,7 +172,7 @@ def genetic_algorithm(
 
         else:
 
-            # Reward individuals that get closer to the goal.
+
             fitness = -(
                 result["final_heuristic"] * 1000
                 + result["invalid_moves"] * 20
@@ -185,7 +182,7 @@ def genetic_algorithm(
 
         return fitness, result
 
-    # Create an initial chromosome using guided random movements.
+
     def create_chromosome():
 
         current = start
@@ -203,7 +200,7 @@ def genetic_algorithm(
             if not neighbors:
                 break
 
-            # Estimate the distance of each neighbor from the goal.
+
             neighbor_heuristics = [
                 heuristic(next_state, goal)
                 for next_state, step_cost in neighbors
@@ -218,7 +215,6 @@ def genetic_algorithm(
                 neighbor_heuristics
             ):
 
-                # Prefer closer cells and lower terrain costs.
                 revisit_penalty = (
                     2.5 if next_state in visited else 0
                 )
@@ -233,7 +229,6 @@ def genetic_algorithm(
 
                 weights.append(weight)
 
-            # Select a neighbor randomly using the calculated weights.
             next_state, step_cost = rng.choices(
                 neighbors,
                 weights=weights,
@@ -252,7 +247,7 @@ def genetic_algorithm(
             current = next_state
             visited.add(current)
 
-        # Fill the remaining chromosome positions with random directions.
+
         while len(chromosome) < max_path_length:
 
             chromosome.append(
@@ -261,7 +256,7 @@ def genetic_algorithm(
 
         return chromosome
 
-    # Generate the initial population.
+
     population = [
         create_chromosome()
         for _ in range(population_size)
@@ -270,12 +265,10 @@ def genetic_algorithm(
     best_success = None
     best_partial = None
 
-    # Run the generations.
     for generation in range(generations + 1):
 
         evaluated_population = []
 
-        # Evaluate every individual in the population.
         for chromosome in population:
 
             fitness, result = calculate_fitness(chromosome)
@@ -286,7 +279,7 @@ def genetic_algorithm(
 
             if result["success"]:
 
-                # Keep the successful path with the lowest cost.
+
                 key = (
                     result["path_cost"],
                     result["moves"]
@@ -302,7 +295,6 @@ def genetic_algorithm(
 
             else:
 
-                # Keep the closest unsuccessful candidate.
                 key = (
                     result["final_heuristic"],
                     result["invalid_moves"],
@@ -320,7 +312,6 @@ def genetic_algorithm(
                         result["invalid_moves"]
                     )
 
-        # Sort individuals from best to worst.
         evaluated_population.sort(
             key=lambda item: item[0],
             reverse=True
@@ -329,7 +320,6 @@ def genetic_algorithm(
         if generation == generations:
             break
 
-        # Keep the best individuals for the next generation.
         elite_count = max(1, population_size // 10)
 
         next_population = [
@@ -338,7 +328,6 @@ def genetic_algorithm(
             in evaluated_population[:elite_count]
         ]
 
-        # Select a parent using tournament selection.
         def select_parent():
 
             candidates = rng.sample(
@@ -353,13 +342,11 @@ def genetic_algorithm(
 
             return winner[1]
 
-        # Generate offspring using crossover and mutation.
         while len(next_population) < population_size:
 
             parent1 = select_parent()
             parent2 = select_parent()
 
-            # One-point crossover.
             if (
                 max_path_length > 1
                 and rng.random() < crossover_rate
@@ -378,7 +365,7 @@ def genetic_algorithm(
             else:
                 child = parent1[:]
 
-            # Randomly change some movement genes.
+
             for index in range(max_path_length):
 
                 if rng.random() < mutation_rate:
@@ -391,7 +378,6 @@ def genetic_algorithm(
 
         population = next_population
 
-    # Return a path only when an individual reaches the goal.
     if best_success is not None:
 
         result_path = best_success[1]
