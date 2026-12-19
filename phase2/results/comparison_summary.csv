@@ -1,0 +1,13 @@
+﻿Algorithm,Variant,Source Runs,Success Rate (%),Best Cost,Average Cost,Worst Cost,Average Moves,Average Nodes Generated,Average Nodes Expanded,Average Max Frontier,Average Evaluations,Average Iterations,Average Population Size,Average Runtime (s),Outcome,Utility,Max Depth,Robot Start,Adversary Start,Goal,Map Seed,Notes
+BFS,default,1,100,92,92,92,78,1397,1397,40,N/A,N/A,N/A,0.0038438999326899648,,,,,,,,
+DFS,default,1,100,628,628,628,508,1207,647,561,N/A,N/A,N/A,0.002443399978801608,,,,,,,,
+UCS,default,1,100,78,78,78,78,1397,1397,49,N/A,N/A,N/A,0.005709600052796304,,,,,,,,
+IDS,default,1,100,92,92,92,78,558182,558138,92,N/A,79,N/A,1.3989826999604702,,,,,,,,
+Greedy Best-First Search,manhattan_distance,1,100,114,114,114,92,186,94,93,186,N/A,N/A,0.0004659000551328063,,,,,,,,
+A* Search,manhattan_distance,1,100,78,78,78,78,1023,806,221,1023,N/A,N/A,0.00438580010086298,,,,,,,,
+Greedy Best-First Search,euclidean_distance,1,100,84,84,84,78,148,81,68,148,N/A,N/A,0.0006335999350994825,,,,,,,,
+A* Search,euclidean_distance,1,100,78,78,78,78,1280,1229,90,1280,N/A,N/A,0.004760700045153499,,,,,,,,
+Hill Climbing,10 stochastic runs,10,10.0,90.0,90.0,90.0,78.0,171.4,50.1,N/A,172.4,50.1,N/A,0.000364,,,,,,,,
+Simulated Annealing,10 stochastic runs,10,90.0,94.0,119.78,144.0,102.22,1566.8,557.4,N/A,1567.8,557.4,N/A,0.006286,,,,,,,,
+Genetic Algorithm,10 stochastic runs,10,100.0,84.0,90.0,98.0,82.0,N/A,N/A,N/A,10050.0,200.0,50.0,2.888444,,,,,,,,
+Minimax,Adversarial Search (Depth=6),1,0.0,,,,,51,23,,28,,,7.950002327561378e-05,depth_limit,-679,6,"(0, 0)","(39, 0)","(39, 39)",42,Path cost and moves are N/A unless the robot reaches the goal.

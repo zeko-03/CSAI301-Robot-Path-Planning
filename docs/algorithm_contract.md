@@ -1,222 +1,317 @@
-﻿# Phase 2 - Algorithm Contract
+﻿# CSAI 301 - Algorithm and Experiment Contract
 
-## 1. Shared Grid
+## 1. Purpose
 
-The grid is a 2D Python list, not a Grid class.
+This document defines the shared environment, algorithm interfaces, result structure, evaluation metrics, and experiment rules used in the Robot Path Planning project.
 
-Location:
-phase2/common/grid.py
+The project contains nine standard path-planning algorithms and one adversarial search algorithm (Minimax).
 
-Environment:
-- Grid size: 40 x 40
-- Start: (0, 0)
-- Goal: (39, 39)
-- Movement: Up, Down, Left, Right
-- Normal terrain cost: 1
-- Rough terrain cost: 3
-- Obstacles: -1
-- Map generation seed: 42
+The original Phase 1 implementation must remain preserved in `phase1_archive/`.
 
-Use the existing functions:
-
-create_grid(rows=40, cols=40, obstacle_count=200,
-            rough_count=160, seed=42)
-
-get_neighbors(grid, state)
-
-get_neighbors returns pairs:
-((row, col), step_cost)
-
-Neighbors follow Up, Down, Left, Right order.
-The step cost is the cost of entering the destination cell.
-Start has no entry cost.
-
-## 2. Shared Heuristics
+## 2. Shared Grid Environment
 
 Location:
-phase2/common/heuristics.py
 
-Functions:
+`phase2/common/grid.py`
 
-manhattan_distance(state, goal)
-euclidean_distance(state, goal)
+The grid is represented as a two-dimensional Python list.
 
-Heuristic-based algorithms receive a function with this interface:
+### Environment Configuration
 
-heuristic(state, goal)
+| Property | Value |
+|---|---|
+| Grid Size | 40 × 40 |
+| Start | (0, 0) |
+| Goal | (39, 39) |
+| Normal Terrain | 1 |
+| Rough Terrain | 3 |
+| Obstacle | -1 |
+| Obstacle Count | 200 |
+| Rough Cell Count | 160 |
+| Map Generation Seed | 42 |
 
-## 3. Informed Search - Zeyad
+### Movement Rules
 
-File: phase2/algorithms/informed/greedy_best_first.py
+The robot can move in four directions:
 
-def greedy_best_first_search(grid, start, goal, heuristic):
-    pass
+- Up
+- Down
+- Left
+- Right
 
-File: phase2/algorithms/informed/astar.py
+Diagonal movement is not allowed.
 
-def a_star_search(grid, start, goal, heuristic):
-    pass
+The robot cannot move outside the grid or enter obstacle cells.
 
-Both algorithms must support Manhattan and Euclidean heuristics.
+The cost of a move is the cost of entering the destination cell. The starting cell has no entry cost.
 
-## 4. Local Search - Sara
+### Shared Functions
 
-File: phase2/algorithms/local/hill_climbing.py
+`create_grid(rows=40, cols=40, obstacle_count=200, rough_count=160, seed=42)`
 
-def hill_climbing(
-    grid,
-    start,
-    goal,
-    heuristic=manhattan_distance,
-    max_iterations=1000,
-    seed=None
-):
-    pass
+Generates a reproducible grid.
 
-File: phase2/algorithms/local/simulated_annealing.py
+`get_neighbors(grid, state)`
 
-def simulated_annealing(
-    grid,
-    start,
-    goal,
-    heuristic=manhattan_distance,
-    initial_temperature=100.0,
-    cooling_rate=0.995,
-    minimum_temperature=0.01,
-    max_iterations=10000,
-    seed=None
-):
-    pass
+Returns valid neighboring states and their entry costs.
 
-File: phase2/algorithms/local/genetic_algorithm.py
+The returned neighbor order is:
 
-def genetic_algorithm(
-    grid,
-    start,
-    goal,
-    heuristic=manhattan_distance,
-    population_size=50,
-    generations=200,
-    mutation_rate=0.05,
-    crossover_rate=0.8,
-    max_path_length=160,
-    seed=None
-):
-    pass
+1. Up
+2. Down
+3. Left
+4. Right
 
-## 5. Local Search Rules
+Each neighbor is represented as:
 
-1. All algorithms solve the same Robot Path Planning problem.
-2. A successful result must contain a valid path from Start to Goal.
-3. Paths must not cross obstacles.
-4. Consecutive positions must be four-directionally adjacent.
-5. Path cost is the sum of destination-cell entry costs.
-6. Randomized algorithms must use a local random generator initialized with the supplied seed.
-7. Unsuccessful searches return path=None and success=False.
-8. Do not report an incomplete candidate as a successful path.
+`((row, col), step_cost)`
 
-## 6. Shared Result Structure
+## 3. Shared Heuristics
 
 Location:
-phase2/common/metrics.py
 
-Use:
+`phase2/common/heuristics.py`
 
-make_result(...)
+Available functions:
 
-Every Phase 2 algorithm returns a dictionary with these keys:
+- `manhattan_distance(state, goal)`
+- `euclidean_distance(state, goal)`
 
-- algorithm
-- success
-- path
-- path_cost
-- moves
-- nodes_generated
-- nodes_expanded
-- max_frontier_size
-- running_time
-- expansion_order
-- iterations
-- evaluations
-- population_size
-- seed
-- details
+Heuristic-based algorithms receive a function using the interface:
 
-Metrics that do not apply must be None, not zero.
+`heuristic(state, goal)`
 
-For Genetic Algorithm, use evaluations, iterations, and population_size.
-Do not treat its population as a traditional search frontier.
+Both Greedy Best-First Search and A* must support both heuristics.
+
+## 4. Algorithm Implementations
+
+### 4.1 Phase 1 - Uninformed Search
+
+The following algorithms remain in the original Phase 1 archive:
+
+1. Breadth-First Search (BFS)
+2. Depth-First Search (DFS)
+3. Uniform-Cost Search (UCS)
+4. Iterative Deepening Search (IDS)
+
+Their original implementation files must not be modified.
+
+### 4.2 Phase 2 - Informed Search
+
+Location:
+
+`phase2/algorithms/informed/`
+
+Algorithms:
+
+- Greedy Best-First Search
+- A* Search
+
+Both use the shared heuristic interface and support Manhattan and Euclidean distance.
+
+### 4.3 Phase 2 - Local Search
+
+Location:
+
+`phase2/algorithms/local/`
+
+Algorithms:
+
+- Hill Climbing
+- Simulated Annealing
+- Genetic Algorithm
+
+The stochastic algorithms must accept a random seed to support reproducible experiments.
+
+They must use the same shared map as the other standard path-planning algorithms.
+
+### 4.4 Adversarial Search - Minimax
+
+Location:
+
+`phase2/algorithms/game/minimax.py`
+
+Minimax is included as the tenth algorithm in the project.
+
+The search models two alternating players:
+
+- MAX: The robot, which attempts to reach the goal.
+- MIN: The adversary, which attempts to capture the robot.
+
+The Minimax interface is:
+
+`minimax_search(grid, robot_start, adversary_start, goal, max_depth)`
+
+The search depth counts individual player actions. For example, depth 6 represents six alternating actions, not six complete MAX-MIN rounds.
+
+The result includes the common result structure and additional information in `details`, including:
+
+- `outcome`
+- `utility`
+- `max_depth`
+- `principal_variation`
+
+The principal variation records the selected actions of MAX and MIN.
+
+Minimax is an adversarial extension and must be evaluated using its game outcome, utility, generated states, expanded states, evaluations, and runtime.
+
+A depth-limited result must not be presented as a completed path to the goal.
+
+Path cost and moves are reported as N/A when no completed robot path is available.
+
+Alpha-Beta pruning is not part of the current implementation.
+
+## 5. Shared Result Structure
+
+Location:
+
+`phase2/common/metrics.py`
+
+Phase 2 algorithms use the common result structure with the following keys:
+
+- `algorithm`
+- `success`
+- `path`
+- `path_cost`
+- `moves`
+- `nodes_generated`
+- `nodes_expanded`
+- `max_frontier_size`
+- `running_time`
+- `expansion_order`
+- `iterations`
+- `evaluations`
+- `population_size`
+- `seed`
+- `details`
+
+Metrics that do not apply must be represented as `None`, not zero.
+
+Algorithm-specific information belongs in `details`.
+
+For Genetic Algorithm, population-related work is represented using evaluations, iterations, and population size. Its population must not be treated as a traditional search frontier.
+
+For Minimax, game-specific information such as utility, outcome, and principal variation belongs in `details`.
+
+## 6. Path Validity Rules
+
+A successful standard path-planning result must satisfy all of the following:
+
+1. The path starts at the configured Start position.
+2. The path ends at the configured Goal position.
+3. No path position is an obstacle.
+4. Every consecutive pair of positions is adjacent in one of the four allowed directions.
+5. The reported path cost matches the actual entry costs.
+
+An unsuccessful search must return:
+
+- `success=False`
+- `path=None`
+- `path_cost=None`
+- `moves=None`
+
+An incomplete candidate must not be reported as a successful path.
 
 ## 7. Metric Definitions
 
-- success: True only when the Goal is reached.
-- path: ordered list of grid positions.
-- path_cost: total entry cost excluding Start.
-- moves: len(path) - 1.
-- nodes_generated: generated states when meaningful.
-- nodes_expanded: states whose successors were examined.
-- max_frontier_size: maximum pending frontier size when applicable.
-- running_time: execution time in seconds.
-- expansion_order: ordered processed positions.
-- iterations: algorithm iterations or generations.
-- evaluations: number of objective or fitness evaluations.
-- population_size: Genetic Algorithm population size.
-- seed: random seed for the run.
-- details: algorithm-specific information.
+- **Success:** True only when the goal is reached for standard path-planning algorithms.
+- **Path:** Ordered list of grid positions.
+- **Path Cost:** Sum of destination-cell entry costs, excluding the starting cell.
+- **Moves:** Number of movements in a completed path.
+- **Nodes Generated:** Number of generated states, where applicable.
+- **Nodes Expanded:** Number of states whose successors were examined.
+- **Maximum Frontier Size:** Maximum pending frontier size, where applicable.
+- **Running Time:** Algorithm execution time in seconds.
+- **Expansion Order:** Ordered list of processed positions, where applicable.
+- **Iterations:** Number of algorithm iterations or generations.
+- **Evaluations:** Number of objective or fitness evaluations.
+- **Population Size:** Genetic Algorithm population size.
+- **Seed:** Random seed used for the run.
+- **Details:** Additional algorithm-specific information.
+
+Minimax additionally reports its game outcome and utility. These values must not be confused with path cost or success-rate measurements from ordinary path-planning algorithms.
 
 ## 8. Path Cost Validation
 
-For each successful path:
+For a successful standard path:
 
-path_cost = sum(
-    grid[row][col]
-    for row, col in path[1:]
-)
+`path_cost = sum(grid[row][col] for row, col in path[1:])`
 
-## 9. Experiment Seeds
+The starting cell is excluded from the calculation.
 
-Generate the map only once:
+## 9. Experiment Rules
 
-grid = create_grid(seed=42)
+### Shared Map
 
-Reuse this exact grid for every algorithm and every run.
+Generate the map once:
 
-Map seed and algorithm random seed are different.
+`grid = create_grid(seed=42)`
 
-Use at least ten different seeds for stochastic experiments, for example:
+Reuse the same map for every standard algorithm and every stochastic run.
 
-seeds = list(range(42, 52))
+The map seed and algorithm random seed are separate values.
+
+### Stochastic Seeds
+
+Use at least ten different algorithm seeds.
+
+The current experiment uses:
+
+`seeds = list(range(42, 52))`
 
 Report:
-- Best result
-- Average result
-- Worst result
+
+- Total runs
+- Successful runs
+- Failed runs
 - Success rate
+- Best successful result
+- Average successful result
+- Worst successful result
 
-## 10. Runtime
+Average path cost for stochastic algorithms is calculated using successful runs only.
 
-Use time.perf_counter().
+### Runtime
 
-Do not include grid generation, plotting, or file export in algorithm runtime.
+Use `time.perf_counter()` for algorithm runtime measurements.
 
-## 11. Phase 1
+Do not include grid generation, visualization, plotting, or file export in the algorithm runtime.
 
-Keep all original files in phase1_archive unchanged.
+## 10. Overall Comparison Structure
 
-Do not rewrite Phase 1 algorithms to use the Phase 2 result helper.
+The project contains:
 
-## 12. Minimax Bonus
+- Four Phase 1 algorithms.
+- Five standard Phase 2 algorithms.
+- One Minimax algorithm.
 
-Minimax is a separate adversarial extension.
-It is not counted among the nine core algorithms.
+Greedy Best-First Search and A* are each evaluated with two heuristic configurations.
 
-Alpha-Beta is not included.
+Therefore, the overall comparison contains twelve configurations:
 
-## 13. Git Collaboration
+- Four Phase 1 configurations.
+- Four informed-search configurations.
+- Three stochastic algorithm configurations.
+- One Minimax configuration.
 
-- Sara: feature/local-search
-- Zeyad: feature/informed-search
-- Do not modify shared files independently.
-- Test changes before pushing.
+Metrics that are not meaningful for a particular algorithm must remain N/A.
+
+Minimax must be included in the comparison, but its adversarial utility and outcome must be interpreted separately from ordinary path-cost measurements.
+
+## 11. Phase 1 Preservation
+
+The original Phase 1 source files and report must remain unchanged in:
+
+`phase1_archive/`
+
+Phase 2 may import and execute the archived Phase 1 algorithms for comparison, but must not rewrite their original implementations.
+
+## 12. Git Collaboration Rules
+
+- Keep `main` as the stable shared branch.
+- Implement and test changes on feature branches.
+- Pull the latest main before starting new integration work.
 - Use Pull Requests before merging into main.
-- Do not modify phase1_archive.
+- Review changes before merging.
+- Do not modify archived Phase 1 files.
+- Keep generated experiment outputs consistent with the code and configuration used to produce them.

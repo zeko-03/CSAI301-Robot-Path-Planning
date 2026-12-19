@@ -1,0 +1,403 @@
+{
+    "experiment": {
+        "map_seed": 42,
+        "robot_start": [
+            0,
+            0
+        ],
+        "adversary_start": [
+            39,
+            0
+        ],
+        "goal": [
+            39,
+            39
+        ],
+        "max_depth": 6
+    },
+    "result": {
+        "algorithm": "Minimax",
+        "success": false,
+        "path": null,
+        "path_cost": null,
+        "moves": null,
+        "nodes_generated": 51,
+        "nodes_expanded": 23,
+        "max_frontier_size": null,
+        "running_time": 7.950002327561378e-05,
+        "expansion_order": [
+            [
+                [
+                    0,
+                    0
+                ],
+                [
+                    39,
+                    0
+                ],
+                "MAX"
+            ],
+            [
+                [
+                    0,
+                    1
+                ],
+                [
+                    39,
+                    0
+                ],
+                "MIN"
+            ],
+            [
+                [
+                    0,
+                    1
+                ],
+                [
+                    38,
+                    0
+                ],
+                "MAX"
+            ],
+            [
+                [
+                    1,
+                    1
+                ],
+                [
+                    38,
+                    0
+                ],
+                "MIN"
+            ],
+            [
+                [
+                    1,
+                    1
+                ],
+                [
+                    37,
+                    0
+                ],
+                "MAX"
+            ],
+            [
+                [
+                    0,
+                    1
+                ],
+                [
+                    37,
+                    0
+                ],
+                "MIN"
+            ],
+            [
+                [
+                    2,
+                    1
+                ],
+                [
+                    37,
+                    0
+                ],
+                "MIN"
+            ],
+            [
+                [
+                    1,
+                    2
+                ],
+                [
+                    37,
+                    0
+                ],
+                "MIN"
+            ],
+            [
+                [
+                    1,
+                    1
+                ],
+                [
+                    39,
+                    0
+                ],
+                "MAX"
+            ],
+            [
+                [
+                    0,
+                    1
+                ],
+                [
+                    39,
+                    0
+                ],
+                "MIN"
+            ],
+            [
+                [
+                    2,
+                    1
+                ],
+                [
+                    39,
+                    0
+                ],
+                "MIN"
+            ],
+            [
+                [
+                    1,
+                    2
+                ],
+                [
+                    39,
+                    0
+                ],
+                "MIN"
+            ],
+            [
+                [
+                    1,
+                    1
+                ],
+                [
+                    38,
+                    1
+                ],
+                "MAX"
+            ],
+            [
+                [
+                    0,
+                    1
+                ],
+                [
+                    38,
+                    1
+                ],
+                "MIN"
+            ],
+            [
+                [
+                    2,
+                    1
+                ],
+                [
+                    38,
+                    1
+                ],
+                "MIN"
+            ],
+            [
+                [
+                    1,
+                    2
+                ],
+                [
+                    38,
+                    1
+                ],
+                "MIN"
+            ],
+            [
+                [
+                    0,
+                    0
+                ],
+                [
+                    38,
+                    0
+                ],
+                "MIN"
+            ],
+            [
+                [
+                    0,
+                    0
+                ],
+                [
+                    37,
+                    0
+                ],
+                "MAX"
+            ],
+            [
+                [
+                    0,
+                    1
+                ],
+                [
+                    37,
+                    0
+                ],
+                "MIN"
+            ],
+            [
+                [
+                    0,
+                    0
+                ],
+                [
+                    39,
+                    0
+                ],
+                "MAX"
+            ],
+            [
+                [
+                    0,
+                    1
+                ],
+                [
+                    39,
+                    0
+                ],
+                "MIN"
+            ],
+            [
+                [
+                    0,
+                    0
+                ],
+                [
+                    38,
+                    1
+                ],
+                "MAX"
+            ],
+            [
+                [
+                    0,
+                    1
+                ],
+                [
+                    38,
+                    1
+                ],
+                "MIN"
+            ]
+        ],
+        "iterations": null,
+        "evaluations": 28,
+        "population_size": null,
+        "seed": null,
+        "details": {
+            "outcome": "depth_limit",
+            "utility": -679,
+            "max_depth": 6,
+            "robot_start": [
+                0,
+                0
+            ],
+            "adversary_start": [
+                39,
+                0
+            ],
+            "goal": [
+                39,
+                39
+            ],
+            "chosen_action": [
+                0,
+                1
+            ],
+            "robot_path_along_variation": [
+                [
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    1
+                ],
+                [
+                    1,
+                    1
+                ],
+                [
+                    1,
+                    2
+                ]
+            ],
+            "robot_cost_along_variation": 3,
+            "principal_variation": [
+                {
+                    "player": "MAX",
+                    "action": "move",
+                    "from": [
+                        0,
+                        0
+                    ],
+                    "to": [
+                        0,
+                        1
+                    ]
+                },
+                {
+                    "player": "MIN",
+                    "action": "move",
+                    "from": [
+                        39,
+                        0
+                    ],
+                    "to": [
+                        38,
+                        0
+                    ]
+                },
+                {
+                    "player": "MAX",
+                    "action": "move",
+                    "from": [
+                        0,
+                        1
+                    ],
+                    "to": [
+                        1,
+                        1
+                    ]
+                },
+                {
+                    "player": "MIN",
+                    "action": "move",
+                    "from": [
+                        38,
+                        0
+                    ],
+                    "to": [
+                        37,
+                        0
+                    ]
+                },
+                {
+                    "player": "MAX",
+                    "action": "move",
+                    "from": [
+                        1,
+                        1
+                    ],
+                    "to": [
+                        1,
+                        2
+                    ]
+                },
+                {
+                    "player": "MIN",
+                    "action": "move",
+                    "from": [
+                        37,
+                        0
+                    ],
+                    "to": [
+                        36,
+                        0
+                    ]
+                }
+            ],
+            "evaluation_formula": "-10 * distance_to_goal + 2 * distance_from_adversary - robot_cost"
+        }
+    }
+}
